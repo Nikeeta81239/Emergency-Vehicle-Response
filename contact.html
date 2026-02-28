@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Emergency Vehicle Response and Traffic Management System</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    .sitrep-container {
+      max-width: 800px;
+      margin: 4rem auto;
+      background: var(--glass);
+      backdrop-filter: var(--glass-blur);
+      border: var(--cyber-border);
+      padding: 3rem;
+      border-radius: 32px;
+      box-shadow: var(--neon-shadow);
+      animation: fadeIn 0.8s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sitrep-container::before {
+      content: "TOP SECRET";
+      position: absolute;
+      top: -10px;
+      left: 10px;
+      font-size: 5rem;
+      font-weight: 900;
+      color: rgba(239, 68, 68, 0.05);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    input,
+    textarea {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(14, 165, 233, 0.2);
+      color: white;
+    }
+
+    input:focus,
+    textarea:focus {
+      background: rgba(0, 0, 0, 0.5);
+      border-color: var(--accent);
+      box-shadow: 0 0 15px rgba(14, 165, 233, 0.3);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>EMERGENCY VEHICLE RESPONSE AND <br><span style="color: var(--accent);">TRAFFIC MANAGEMENT SYSTEM</span></h1>
+    <div id="currentTime"></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="live-map.html">Live Map</a></li>
+        <li><a href="alert.html">Alerts</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero animate">
+      <h2>SUBMIT SITREP</h2>
+      <p class="subtitle" style="color: var(--text-dim);">Direct downlink to Central Command for field agent reports.
+      </p>
+    </section>
+
+    <div class="sitrep-container">
+      <h3 style="color: var(--highlight); margin-bottom: 2rem;">ENCRYPTED INCIDENT REPORT</h3>
+
+      <form id="contact-form">
+        <label for="name">OPERATOR CALLSIGN / ID</label>
+        <input type="text" id="name" placeholder="ALPHA-ONE" required>
+
+        <label for="email">LINK CHANNEL / ENCRYPTED MAIL</label>
+        <input type="email" id="email" placeholder="secure-link@control.gov" required>
+
+        <label for="message">FIELD SITUATION REPORT (SITREP)</label>
+        <textarea id="message" rows="5" placeholder="Reporting incident at Sector 7..."></textarea>
+
+        <button type="submit"
+          style="background: var(--accent); box-shadow: 0 0 20px rgba(14, 165, 233, 0.4); margin-top: 1rem;">TRANSMIT
+          SECURELY</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Emergency Vehicle Response and Traffic Management System | DATA ENCRYPTION: 256-BIT AES</p>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+
+</html>

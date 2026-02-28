@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Emergency Vehicle Response and Traffic Management System</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    .vitals-monitor {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--accent);
+      padding: 1rem;
+      border-radius: 12px;
+      margin-top: 1rem;
+      font-family: 'Courier New', monospace;
+      text-align: left;
+    }
+
+    .vitals-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .pulse-line {
+      height: 20px;
+      background: linear-gradient(90deg, transparent 0%, var(--success) 50%, transparent 100%);
+      background-size: 200% 100%;
+      animation: pulse-wave 2s linear infinite;
+    }
+
+    @keyframes pulse-wave {
+      from {
+        background-position: 200% 0;
+      }
+
+      to {
+        background-position: -200% 0;
+      }
+    }
+
+    .sim-button {
+      background: var(--emergency);
+      border: none;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 2rem;
+      box-shadow: 0 0 20px var(--emergency);
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .sim-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 40px var(--emergency);
+    }
+  </style>
+</head>
+
+<body class="command-center">
+  <header>
+    <h1>EMERGENCY VEHICLE RESPONSE AND <br><span style="color: var(--accent);">TRAFFIC MANAGEMENT SYSTEM</span></h1>
+    <div id="currentTime"></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="live-map.html">Live Map</a></li>
+        <li><a href="alert.html">Alerts</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="data" style="margin-top: 2rem;">
+      <!-- Main Feed -->
+      <div class="box animate" style="width: 60%; text-align: left;">
+        <h3>REAL-TIME SATELLITE FEED</h3>
+        <div class="image-container" style="margin-top: 1rem;">
+          <img src="https://www.mdpi.com/sensors/sensors-23-05324/article_deploy/html/images/sensors-23-05324-g001.png"
+            alt="Satellite Feed">
+        </div>
+        <div class="vitals-monitor">
+          <div class="vitals-row">
+            <span>PATIENT STATUS: EN ROUTE</span>
+            <span id="bpm-val" style="color: var(--success);">88 BPM</span>
+          </div>
+          <div class="pulse-line"></div>
+          <div style="font-size: 0.7rem; color: var(--text-dim); margin-top: 0.5rem;">AMBULANCE ID: UNIT-77 | ETA: 4 MIN
+          </div>
+        </div>
+      </div>
+
+      <!-- Side Stats -->
+      <div style="display: flex; flex-direction: column; gap: 2rem; width: 35%;">
+        <div class="box animate" style="width: 100%; animation-delay: 0.2s;">
+          <h3>TRAFFIC DENSITY</h3>
+          <h1 id="traffic-status" style="font-size: 3rem; color: var(--highlight);">14%</h1>
+          <p>NETWORK LATENCY: 12ms</p>
+        </div>
+        <div class="box animate" style="width: 100%; animation-delay: 0.4s; border-color: var(--emergency);">
+          <h3>ACTIVE INCIDENTS</h3>
+          <p id="emergency-alerts" style="color: var(--emergency); font-weight: bold;">NO CRITICAL THREATS</p>
+          <button class="sim-button" onclick="triggerEmergency()">Simulate Alert</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="content animate"
+      style="background: var(--glass); border: var(--cyber-border); animation-delay: 0.6s;">
+      <h2 style="color: var(--accent);">OPERATIONAL LOGS</h2>
+      <div id="alerts-list" style="font-family: 'Courier New', monospace; font-size: 0.9rem; color: var(--text-dim);">
+        [SYSTEM] Initialization complete...<br>
+        [SYSTEM] Satellite link established...<br>
+        [DASHBOARD] Monitoring active traffic nodes...
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Emergency Vehicle Response and Traffic Management System | OPERATION ID: INDIGO-99</p>
+  </footer>
+
+  <script src="scripts.js"></script>
+  <script>
+    function triggerEmergency() {
+      // Change body state
+      document.body.style.animation = "pulse-bg 0.5s infinite alternate";
+
+      // Update values
+      document.getElementById('emergency-alerts').textContent = "🚨 CRITICAL ACCIDENT: BLOCK 4";
+      document.getElementById('bpm-val').textContent = "114 BPM";
+      document.getElementById('bpm-val').style.color = "var(--emergency)";
+
+      // Add log
+      const log = document.getElementById('alerts-list');
+      log.innerHTML = `[ALARM] EMERGENCY DETECTED AT BLOCK 4<br>[AI] CALCULATING OPTIMAL ROUTE...<br>[SYSTEM] SIGNAL PRIORITY GRANTED<br>` + log.innerHTML;
+
+      // Revert after 5 seconds
+      setTimeout(() => {
+        document.body.style.animation = "";
+        document.getElementById('emergency-alerts').textContent = "NO CRITICAL THREATS";
+        document.getElementById('bpm-val').textContent = "88 BPM";
+        document.getElementById('bpm-val').style.color = "var(--success)";
+      }, 8000);
+    }
+  </script>
+</body>
+
+</html>

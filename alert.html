@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Alert Center - EVR & TMS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .alert-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2rem;
+        }
+
+        /* SOS Section */
+        .sos-panel {
+            background: var(--glass);
+            backdrop-filter: var(--glass-blur);
+            border: 2px solid var(--emergency);
+            padding: 3rem;
+            border-radius: 32px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(239, 68, 68, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sos-button {
+            width: 200px;
+            height: 200px;
+            background: var(--emergency);
+            border: 10px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            animation: sos-pulse 2s infinite;
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .sos-button:active {
+            transform: scale(0.9);
+        }
+
+        @keyframes sos-pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 30px rgba(239, 68, 68, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
+        }
+
+        /* Type Selection */
+        .type-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .type-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--cyber-border);
+            padding: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .type-card:hover {
+            border-color: var(--accent);
+            background: rgba(249, 115, 22, 0.1);
+        }
+
+        .type-card.active {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Tracking Panel */
+        .tracking-panel {
+            background: var(--glass);
+            backdrop-filter: var(--glass-blur);
+            border: var(--cyber-border);
+            padding: 2rem;
+            border-radius: 32px;
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .location-box {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            font-family: monospace;
+        }
+
+        .eta-box {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--highlight);
+            text-align: center;
+            margin: 1.5rem 0;
+            text-shadow: 0 0 10px var(--highlight);
+        }
+
+        .progress-container {
+            height: 10px;
+            background: #222;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--success);
+            width: 0%;
+            transition: width 0.5s linear;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-item span:last-child {
+            color: var(--highlight);
+            font-weight: 700;
+        }
+
+        @media (max-width: 900px) {
+            .alert-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="alerts-page">
+    <header>
+        <h1>EMERGENCY VEHICLE RESPONSE AND <br><span style="color: var(--accent);">TRAFFIC MANAGEMENT SYSTEM</span></h1>
+        <div id="currentTime"></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="live-map.html">Live Map</a></li>
+                <li><a href="alert.html">Alerts</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero animate">
+            <h2>EMERGENCY DISPATCH CENTER</h2>
+            <p class="subtitle" style="color: var(--text-dim);">Immediate action and real-time coordination hub.</p>
+        </section>
+
+        <div class="alert-container animate">
+            <!-- Left Panel: Action -->
+            <div class="sos-panel">
+                <button class="sos-button" id="sosBtn">SOS</button>
+                <h3 style="color: var(--emergency);">Emergency Type</h3>
+                <div class="type-grid">
+                    <div class="type-card active" onclick="selectType(this)">🚑 MEDICAL</div>
+                    <div class="type-card" onclick="selectType(this)">🔥 FIRE</div>
+                    <div class="type-card" onclick="selectType(this)">💥 ACCIDENT</div>
+                    <div class="type-card" onclick="selectType(this)">👮 POLICE</div>
+                </div>
+                <p style="margin-top: 2rem; font-size: 0.8rem; color: var(--text-dim);">
+                    * Clicking SOS will notify nearest emergency services and your primary contact.
+                </p>
+            </div>
+
+            <!-- Right Panel: Status -->
+            <div class="tracking-panel">
+                <div class="status-header">
+                    <h3>LIVE SYSTEM STATUS</h3>
+                    <span id="systemStatus" style="color: var(--success);">🟢 STANDBY</span>
+                </div>
+
+                <div class="location-box">
+                    <div style="color: var(--accent); margin-bottom: 0.5rem;">MY CURRENT GPS:</div>
+                    <div id="userLocation">Analyzing coordinates...</div>
+                </div>
+
+                <div id="trackingInfo" style="display: none;">
+                    <div class="eta-box" id="etaVal">--:--</div>
+                    <p style="text-align: center; color: var(--text-dim);">ESTIMATED ARRIVAL TIME</p>
+
+                    <div class="progress-container">
+                        <div class="progress-bar" id="trackingProgress"></div>
+                    </div>
+
+                    <div class="info-list">
+                        <div class="info-item">
+                            <span>Service Assigned</span>
+                            <span id="assignedUnit">Searching...</span>
+                        </div>
+                        <div class="info-item">
+                            <span>Traffic Protocol</span>
+                            <span id="trafficProtocol" style="color: var(--success);">GREEN CORRIDOR ACTIVE</span>
+                        </div>
+                        <div class="info-item">
+                            <span>Contact Notified</span>
+                            <span id="contactStatus">Waiting...</span>
+                        </div>
+                        <div class="info-item">
+                            <span>Nearest Hospital</span>
+                            <span>City General (1.2km)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="idleState" style="text-align: center; padding: 4rem 2rem; color: var(--text-dim);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🛰️</div>
+                    <p>Satellite link active. Awaiting emergency signal to initiate prioritization protocol.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Feed -->
+        <section class="content animate" style="margin-top: 4rem; background: var(--glass);">
+            <h3>RECENT NETWORK LOGS</h3>
+            <div id="alerts-list"
+                style="font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--text-dim); margin-top: 1rem;">
+                [SYSTEM] SOS Monitor initialized...<br>
+                [GPS] Global positioning link established...<br>
+                [CMD] Traffic preemption system ready...
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Emergency Vehicle Response and Traffic Management System | FEED UPDATED: [REAL-TIME]</p>
+    </footer>
+
+    <script src="scripts.js"></script>
+    <script>
+        function selectType(el) {
+            document.querySelectorAll('.type-card').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        const sosBtn = document.getElementById('sosBtn');
+        const idleState = document.getElementById('idleState');
+        const trackingInfo = document.getElementById('trackingInfo');
+        const systemStatus = document.getElementById('systemStatus');
+        const progressBar = document.getElementById('trackingProgress');
+        const etaVal = document.getElementById('etaVal');
+        const alertsList = document.getElementById('alerts-list');
+
+        sosBtn.addEventListener('click', () => {
+            if (sosBtn.textContent === 'SOS') {
+                // Activate Emergency
+                sosBtn.textContent = 'CANCEL';
+                sosBtn.style.animation = 'none';
+                sosBtn.style.background = '#333';
+
+                idleState.style.display = 'none';
+                trackingInfo.style.display = 'block';
+                systemStatus.textContent = '🔴 EMERGENCY ACTIVE';
+                systemStatus.style.color = 'var(--emergency)';
+
+                // Update logs
+                const type = document.querySelector('.type-card.active').textContent;
+                addLog(`[ALERT] SOS TRIGGERED: ${type}`);
+                addLog(`[SATELLITE] IDENTIFYING NEAREST ${type.split(' ')[1]} UNIT...`);
+
+                // Simulation sequence
+                setTimeout(() => {
+                    document.getElementById('assignedUnit').textContent = 'MED-AMBULANCE UNIT 07';
+                    document.getElementById('contactStatus').textContent = 'FAMILY NOTIFIED via SMS';
+                    addLog(`[SYSTEM] UNIT 07 DISPATCHED. ETA CALCULATED.`);
+                    startTracking();
+                }, 2000);
+
+            } else {
+                // Cancel Emergency
+                location.reload();
+            }
+        });
+
+        function addLog(msg) {
+            const time = new Date().toLocaleTimeString();
+            alertsList.innerHTML = `[${time}] ${msg}<br>` + alertsList.innerHTML;
+        }
+
+        function startTracking() {
+            let progress = 0;
+            let eta = 5; // 5 minutes
+
+            const interval = setInterval(() => {
+                progress += 1;
+                progressBar.style.width = progress + '%';
+
+                if (progress % 20 === 0 && eta > 1) {
+                    eta -= 1;
+                    addLog(`[GPS] UNIT 07 - SIGNAL PRIORITY GRANTED AT NODE ${Math.floor(progress / 10)}`);
+                }
+
+                etaVal.textContent = `0${eta}:${60 - (progress % 60) < 10 ? '0' : ''}${60 - (progress % 60)}s`;
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    etaVal.textContent = "ARRIVED";
+                    systemStatus.textContent = "✅ ON-SITE";
+                }
+            }, 500);
+        }
+
+        // Get Location
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(pos => {
+                document.getElementById('userLocation').textContent = `${pos.coords.latitude.toFixed(4)}°N, ${pos.coords.longitude.toFixed(4)}°W`;
+                addLog(`[GPS] COORDINATES ACQUIRED: ${pos.coords.latitude.toFixed(4)}N`);
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Vehicle Response and Traffic Management System</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(249, 115, 22, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(249, 115, 22, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--success);
+      color: var(--success);
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero {
+      background: transparent !important;
+      position: relative;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grid-overlay"></div>
+  <header>
+    <h1>EMERGENCY VEHICLE RESPONSE AND <br><span style="color: var(--accent);">TRAFFIC MANAGEMENT SYSTEM</span></h1>
+    <div id="currentTime"></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="live-map.html">Live Map</a></li>
+        <li><a href="alert.html">Alerts</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero animate">
+      <div class="status-badge">● INFRASTRUCTURE SECURE</div>
+      <div class="animate" style="animation-delay: 0.2s;">
+        <h2 style="font-size: 4rem; text-transform: uppercase;">Next-Gen <br><span
+            style="color: var(--accent);">Emergency Priority</span></h2>
+        <p class="subtitle" style="color: var(--text-dim); font-size: 1.25rem;">Harnessing AI to bridge the gap between
+          emergency calls and hospital arrival.</p>
+      </div>
+
+      <div class="image-container animate" style="margin-top: 3rem; animation-delay: 0.4s;">
+        <img
+          src="https://s3.ca-central-1.amazonaws.com/itechnolabs.ca-uploads-staging/wp-content/uploads/2024/06/1.Smart-Traffic-Management-System-Benefits-Key-Features.webp"
+          alt="Smart Infrastructure">
+      </div>
+    </section>
+
+    <section class="content animate"
+      style="background: var(--glass); border: var(--cyber-border); animation-delay: 0.6s;">
+      <h3>MISSION CRITICAL OBJECTIVES</h3>
+      <div style="display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 250px;">
+          <h4 style="color: var(--accent); margin-bottom: 1rem;">🛰️ SAT-COMM INTEGRATION</h4>
+          <p style="color: var(--text-dim);">Deep space telemetry for zero-latency vehicle tracking and dispatch
+            management.</p>
+        </div>
+        <div style="flex: 1; min-width: 250px;">
+          <h4 style="color: var(--success); margin-bottom: 1rem;">🌿 GREEN CORRIDORS</h4>
+          <p style="color: var(--text-dim);">Automated signal preemption to create seamless lanes for emergency
+            vehicles.</p>
+        </div>
+        <div style="flex: 1; min-width: 250px;">
+          <h4 style="color: var(--emergency); margin-bottom: 1rem;">🚑 PATIENT TELEMETRY</h4>
+          <p style="color: var(--text-dim);">Live vitals streaming directly to the ER via high-speed urban 5G networks.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Emergency Vehicle Response and Traffic Management System</p>
+    <p style="font-size: 0.7rem; color: var(--text-dim); margin-top: 0.5rem;">[ SECURITY LEVEL: ALPHA ]</p>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+
+</html>
